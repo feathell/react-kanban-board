@@ -1,5 +1,22 @@
 import { createPortal } from "react-dom";
 import { useState } from "react";
+import styled from "styled-components"
+import { ModalOverlay, TaskModal, ModalCloseButton } from "./modalStyles.js"
+
+const DetailsLayout = styled.div`
+  display: flex;
+  gap: 24px;
+`
+
+const DetailsMain = styled.div`
+  flex-grow: 1;
+`
+
+const DetailsProperties = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 180px;
+`
 
 export default function TaskDetails(props) {
     const [priority, setPriority] = useState(props.task.priority || 'None')
@@ -38,11 +55,11 @@ export default function TaskDetails(props) {
     }
 
     return createPortal(
-        <div className="modal-overlay" onClick={props.onClose}>
-            <section className="task-modal" onClick={event => event.stopPropagation()}>
-                <button onClick={props.onClose} className="task-modal__close">✕</button>
-                <div className="task-modal__details-layout">
-                    <div className="task-modal__details-main">
+        <ModalOverlay onClick={props.onClose}>
+            <TaskModal onClick={event => event.stopPropagation()}>
+                <ModalCloseButton onClick={props.onClose}>✕</ModalCloseButton>
+                <DetailsLayout>
+                    <DetailsMain>
                         <p>Task-{props.task.id}</p>
                         <label>
                             <input type="text" value={title} onChange={handleTitleChange}></input>
@@ -50,8 +67,8 @@ export default function TaskDetails(props) {
                         <label>
                             <textarea value={description} onChange={handleDescriptionChange}></textarea>
                         </label>
-                    </div>
-                    <div className="task-modal__properties">
+                    </DetailsMain>
+                    <DetailsProperties>
                         <h5>Properties</h5>
                         <label>
                             Status
@@ -75,10 +92,10 @@ export default function TaskDetails(props) {
                                 <option value="High">High</option>
                             </select>
                         </label>
-                    </div>
-                </div>
-            </section>
-        </div>,
+                    </DetailsProperties>
+                </DetailsLayout>
+            </TaskModal>
+        </ModalOverlay>,
         document.body
     )
 }

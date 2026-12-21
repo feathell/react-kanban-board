@@ -1,5 +1,30 @@
 import { useState } from "react"
 import { createPortal } from "react-dom"
+import styled from "styled-components"
+import { ModalOverlay, TaskModal, ModalCloseButton } from "./modalStyles.js"
+
+const FormModal = styled(TaskModal)`
+  display: flex;
+  flex-direction: column;
+`
+
+const FormActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+`
+
+const AddButton = styled.button`
+  background-color: rgba(0, 0, 0, 0);
+  border: none;
+  border-radius: 5px;
+  color: whitesmoke;
+  padding: 7px;
+
+  &:hover {
+    background-color: rgb(120, 120, 120);
+  }
+`
 
 export default function TaskForm(props) {
     const [title, setTitle] = useState('')
@@ -43,9 +68,9 @@ export default function TaskForm(props) {
     }
 
     return createPortal(
-    <div className="modal-overlay" onClick={props.onClose}>
-        <section className="task-modal task-form" onClick={event => event.stopPropagation()}>
-            <button onClick={props.onClose} className="task-modal__close">✕</button>
+    <ModalOverlay onClick={props.onClose}>
+        <FormModal onClick={event => event.stopPropagation()}>
+            <ModalCloseButton onClick={props.onClose}>✕</ModalCloseButton>
             <h2>New issue</h2>
             <label>
                 Title
@@ -77,11 +102,11 @@ export default function TaskForm(props) {
                     <option value="High">High</option>
                 </select>
             </label>
-            <div className="task-form__actions">
-                <button onClick={handleAdd} className="task-form__add-button">Add</button>
-            </div>
-        </section>
-    </div>,
+            <FormActions>
+                <AddButton onClick={handleAdd}>Add</AddButton>
+            </FormActions>
+        </FormModal>
+    </ModalOverlay>,
     document.body
     )
 }

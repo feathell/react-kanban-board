@@ -1,4 +1,46 @@
 import { useState } from "react"
+import styled from "styled-components"
+
+const Card = styled.div`
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-bottom: 8px;
+  background-color: rgb(26, 26, 26);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-direction: column;
+
+  &:hover {
+    background-color: rgb(33, 34, 35);
+    cursor: pointer;
+  }
+`
+
+const TaskId = styled.span`
+  color: rgb(120, 120, 120);
+  font-size: 13px;
+  padding: 0px 4px;
+`
+
+const CardSelect = styled.select`
+  cursor: pointer;
+  margin-right: 7px;
+  background-color: rgba(0, 0, 0, 0);
+  color: whitesmoke;
+  border: none;
+  border-radius: 5px;
+  appearance: none;
+  field-sizing: content;
+  padding: 2px 6px;
+
+  &:hover {
+    background-color: rgb(129, 131, 133);
+  }
+`
 
 export default function TaskCard(props) {
     const [status, setStatus] = useState(props.task.status)
@@ -17,29 +59,29 @@ export default function TaskCard(props) {
         props.onPriorityChange(props.task.id, event.target.value)
     }
 
-    return <div className="task-card" onClick={handleClick}>
-        <span className="task-card__id">TASK-{props.task.id}</span>
-        <div className="task-card__title">
-            <label onClick={event => event.stopPropagation()} className="task-card__status">  
-                <select value={status} onChange={handleStatusChange}>
+    return <Card onClick={handleClick}>
+        <TaskId>TASK-{props.task.id}</TaskId>
+        <div>
+            <label onClick={event => event.stopPropagation()}>
+                <CardSelect value={status} onChange={handleStatusChange}>
                     <option value="Backlog">Backlog</option>
                     <option value="Todo">Todo</option>
                     <option value="In Progress">In Progress</option>
                     <option value="Done">Done</option>
-                </select>
+                </CardSelect>
             </label>
             <span>{props.task.title}</span>
         </div>
-        <div className="task-card__properties">
+        <div>
             <label>
-                <select value={priority} onChange={handlePriorityChange} onClick={event => event.stopPropagation()}>
+                <CardSelect value={priority} onChange={handlePriorityChange} onClick={event => event.stopPropagation()}>
                     <option value="None">None</option>
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
                     <option value="High">High</option>
-                </select>
+                </CardSelect>
             </label>
             {props.task.deadline && <span>{props.task.deadline}</span>}
         </div>
-    </div>
+    </Card>
 }

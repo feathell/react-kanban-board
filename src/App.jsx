@@ -1,8 +1,40 @@
 import { useState } from 'react'
+import styled from 'styled-components'
 import Board from './components/Board.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import { useTasks, useAddTask, useUpdateTask } from './data/hooks/useTasks.js'
 import TaskDetails from './components/TaskDetails.jsx'
+
+const Page = styled.main`
+  height: 100vh;
+  box-sizing: border-box;
+  background-color: rgb(18, 18, 19);
+  color: whitesmoke;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+`
+
+const PageHeader = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`
+
+const NewIssueButton = styled.button`
+  background-color: rgba(0, 0, 0, 0);
+  color: rgb(138, 138, 138);
+  padding: 6px 10px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+
+  &:hover {
+    background-color: rgb(35, 35, 35);
+    color: white;
+  }
+`
 
 export default function App() {
   const tasksQuery = useTasks()
@@ -49,11 +81,11 @@ export default function App() {
     updateTaskMutation.mutate({id: id, changes: {description: description}})
   }
 
-  return <main className="page"> 
-    <header> 
+  return <Page>
+    <PageHeader>
       <h1>Kanban board</h1>
-      <button className="page__add-issue-button" onClick={() => openTaskForm("Backlog")}>+ New Issue</button>
-    </header>
+      <NewIssueButton onClick={() => openTaskForm("Backlog")}>+ New Issue</NewIssueButton>
+    </PageHeader>
     <Board 
       tasks={tasks} 
       onOpenTaskForm={openTaskForm}
@@ -77,5 +109,5 @@ export default function App() {
         onTitleChange={onTitleChange}
         onDescriptionChange={onDescriptionChange}>
       </TaskDetails>}
-  </main>
+  </Page>
 }
